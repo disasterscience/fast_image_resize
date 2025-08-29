@@ -65,7 +65,7 @@ fn calculate_max_h_parts_number(width: u32, height: u32) -> u32 {
         return 1;
     }
     let area = height * height.max(width);
-    let min_height = ((1 << 14) / area).max(height / 256);
+    let min_height = ((1 << 14) / area).max(height / 256).max(1);
     height / min_height.max(1)
 }
 
